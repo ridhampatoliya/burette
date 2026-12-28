@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burette — Product Experience & Analyst Journey</title>
+<style>
+  :root{--bg:#0a0e14;--panel:#121823;--panel2:#1a2130;--line:#2a3346;--txt:#e6edf3;
+    --mut:#8b97a8;--accent:#5eead4;--accent2:#a78bfa;--warn:#fbbf24;--rose:#f43f5e;--back:#34d399;
+    --user:#38bdf8;--admin:#f472b6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 70% -10%,#16202e 0%,var(--bg) 60%);
+    color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:28px}
+  .wrap{max-width:1240px;margin:0 auto}
+  h1{font-size:24px;display:flex;align-items:center;gap:12px;letter-spacing:-.5px}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:800;color:#0a0e14;font-size:18px}
+  .sub{color:var(--mut);font-size:13px;margin-top:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut);margin-bottom:6px;font-weight:600}
+  .lead{color:var(--mut);font-size:12.5px;margin-bottom:14px;max-width:880px}
+  .lead b{color:var(--txt)}
+
+  /* one platform / two workspaces */
+  .surfaces{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.surfaces{grid-template-columns:1fr}}
+  .surface{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel2)}
+  .surface.insight{border-top:3px solid var(--user)}
+  .surface.auto{border-top:3px solid var(--accent)}
+  .surface h3{font-size:14px;margin-bottom:3px}
+  .surface .tag{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut)}
+  .surface ul{list-style:none;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .surface li{font-size:12px;color:var(--mut);padding-left:14px;position:relative}
+  .surface li::before{content:"›";position:absolute;left:0;color:var(--accent)}
+  .surface .who{font-size:11px;color:var(--txt);margin-top:11px;border-top:1px solid var(--line);padding-top:9px}
+  .arrowrow{text-align:center;color:var(--mut);font-size:12px;margin:12px 0 0;letter-spacing:.5px}
+
+  /* access matrix */
+  .mtx{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+  .mtx th{text-align:left;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.5px;
+    padding:8px;border-bottom:1px solid var(--line)}
+  .mtx td{padding:8px;border-bottom:1px solid var(--panel2)}
+  .mtx td:first-child{font-weight:600;color:var(--txt)}
+  .acc{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600;white-space:nowrap}
+  .acc.full{background:#13351f;color:var(--back)}
+  .acc.view{background:#0d2a3d;color:var(--user)}
+  .acc.scoped{background:#1e3a37;color:var(--accent)}
+  .acc.none{background:#1a2130;color:var(--mut)}
+  .acc.audit{background:#3a2e10;color:var(--warn)}
+
+  /* before/after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.ba{grid-template-columns:1fr}}
+  .col{border:1px solid var(--line);border-radius:12px;padding:15px}
+  .col.before{background:#1a1410;border-top:3px solid var(--rose)}
+  .col.after{background:#0e1a17;border-top:3px solid var(--back)}
+  .col h3{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .col .role{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin-bottom:12px}
+  .step{display:flex;gap:10px;font-size:12px;padding:5px 0;color:var(--mut)}
+  .step .t{flex:none;width:46px;color:var(--mut);font-variant-numeric:tabular-nums;font-size:11px}
+  .col.before .step .b{color:#e3b9b0}
+  .col.after .step .b{color:#bfe8d6}
+  .col .foot{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12px}
+  .col.before .foot{color:var(--rose)} .col.after .foot{color:var(--back)}
+  .col .foot b{font-size:15px}
+
+  .shift{text-align:center;margin:16px 0 4px;font-size:14px}
+  .shift b{color:var(--accent);font-size:16px}
+  .shift .mut{color:var(--mut)}
+
+  /* new daily flow */
+  .flow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .fstage{flex:1;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;
+    border-left:3px solid var(--accent)}
+  .fstage .n{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+  .fstage h4{font-size:12.5px;margin:4px 0 5px}
+  .fstage p{font-size:11px;color:var(--mut);line-height:1.45}
+  .fstage.hot{border-left-color:var(--warn)}
+
+  /* trust ramp */
+  .ramp{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .rstep{flex:1;min-width:160px;border:1px solid var(--line);border-radius:11px;padding:13px;background:var(--panel2)}
+  .rstep .when{font-size:11px;color:var(--accent);font-weight:700}
+  .rstep h4{font-size:12.5px;margin:3px 0 5px}
+  .rstep p{font-size:11px;color:var(--mut);line-height:1.45}
+  .rbar{height:6px;border-radius:4px;margin-top:9px;background:linear-gradient(90deg,var(--back) var(--p),var(--line) var(--p))}
+
+  .note{font-size:12px;color:var(--mut);background:#1a1408;border:1px dashed #3a2e10;border-radius:10px;
+    padding:12px 14px;margin-top:14px;line-height:1.6}
+  .note b{color:var(--warn)}
+  footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:22px}
+</style></head>
+<body><div class="wrap">
+  <h1><span class="logo">B</span> Product Experience &amp; Analyst Journey</h1>
+  <div class="sub">How the client interacts with discovery, recommendations &amp; the agentic platform — and how an analyst's day changes once automation runs in their scope.</div>
+
+  <!-- 1. ONE PLATFORM -->
+  <div class="card">
+    <h2>One platform · two workspaces · progressive unlock</h2>
+    <div class="lead">Not three products. One spine (the process graph) the customer flows through: <b>diagnose → recommend → execute</b>. Like Datadog: dashboards to observe + monitors/actions to act — same platform, different surfaces &amp; trust levels.</div>
+    <div class="surfaces">
+      <div class="surface insight">
+        <div class="tag">Workspace A · read-only · broad audience</div>
+        <h3>🔎 Insight</h3>
+        <ul>
+          <li><b>Process discovery</b> — the live map, owners, bottlenecks</li>
+          <li><b>Automation recommendations</b> — ranked opportunities + ROI</li>
+        </ul>
+        <div class="who">Low trust. Anyone with a seat can view their scope. This is the diagnosis.</div>
+      </div>
+      <div class="surface auto">
+        <div class="tag">Workspace B · acts on systems · narrow + gated</div>
+        <h3>⚙️ Automation (agentic)</h3>
+        <ul>
+          <li><b>Agent console</b> — automations running, status, logs</li>
+          <li><b>Approval queue</b> — human gates on what agents produce</li>
+          <li><b>Monitoring</b> — accuracy, exceptions, hours saved, cost</li>
+        </ul>
+        <div class="who">High trust. Role-gated. This is where the product <b>delivers</b>.</div>
+      </div>
+    </div>
+    <div class="arrowrow">Insight earns the pilot → Automation earns the contract &amp; the lock-in</div>
+  </div>
+
+  <!-- 2. ACCESS -->
+  <div class="card">
+    <h2>Who sees what · role-scoped, least-privilege</h2>
+    <div class="lead">Everyone does <b>not</b> see everything — execution is high-stakes. The exec wants outcomes; the analyst works their slice; IT controls access, not business content.</div>
+    <table class="mtx">
+      <thead><tr><th>Role</th><th>Process map</th><th>Recommendations</th><th>Agent console</th><th>Approvals</th><th>Connections / audit</th></tr></thead>
+      <tbody>
+        <tr><td>Exec / Buyer <span style="color:var(--mut);font-weight:400">(CFO/COO)</span></td>
+          <td><span class="acc view">view</span></td><td><span class="acc view">view</span></td>
+          <td><span class="acc view">ROI summary</span></td><td><span class="acc none">—</span></td><td><span class="acc none">—</span></td></tr>
+        <tr><td>Manager / Champion</td>
+          <td><span class="acc full">full</span></td><td><span class="acc full">full</span></td>
+          <td><span class="acc full">manage</span></td><td><span class="acc full">approve + oversee</span></td><td><span class="acc view">view</span></td></tr>
+        <tr><td>Analyst</td>
+          <td><span class="acc scoped">their scope</span></td><td><span class="acc scoped">their scope</span></td>
+          <td><span class="acc scoped">their automations</span></td><td><span class="acc scoped">their queue</span></td><td><span class="acc none">—</span></td></tr>
+        <tr><td>IT / Security</td>
+          <td><span class="acc none">—</span></td><td><span class="acc none">—</span></td>
+          <td><span class="acc none">—</span></td><td><span class="acc none">—</span></td><td><span class="acc audit">full + audit</span></td></tr>
+      </tbody>
+    </table>
+    <div class="lead" style="margin-top:12px">⚡ The analyst's relationship <b>flips</b>: in discovery they're the <i>subject</i> (observed); in automation they're the <i>supervisor</i> (gates the agents).</div>
+  </div>
+
+  <!-- 3. ANALYST JOURNEY -->
+  <div class="card">
+    <h2>Analyst journey · after automation kicks in</h2>
+    <div class="lead">The role shifts <b>doer → supervisor / exception-handler</b>. From "process 300 lines by hand" to "review the 7 the agent flagged, approve the rest." Get this UX right and the analyst becomes your champion; get it wrong and they block you.</div>
+
+    <div class="ba">
+      <div class="col before">
+        <h3>😓 Before — the manual day</h3>
+        <div class="role">Analyst = doer · ~6 hrs / file</div>
+        <div class="step"><span class="t">9:00</span><span class="b">Customer file lands in email — messy Excel, 300 rows</span></div>
+        <div class="step"><span class="t">9:30</span><span class="b">Manually clean columns, filter to 12-mo data</span></div>
+        <div class="step"><span class="t">11:00</span><span class="b">Build pivot, last-price lookups by hand</span></div>
+        <div class="step"><span class="t">1:00</span><span class="b">Categorize + review top 80% of spend, line by line</span></div>
+        <div class="step"><span class="t">2:30</span><span class="b">UoM web lookups on Grainger etc — tedious, slow</span></div>
+        <div class="step"><span class="t">4:00</span><span class="b">Validate savings, hunt outliers, fix UoMs</span></div>
+        <div class="step"><span class="t">5:30</span><span class="b">Format + send. Repeat tomorrow.</span></div>
+        <div class="foot"><b>~6 hrs</b> of repetitive grunt work per file</div>
+      </div>
+
+      <div class="col after">
+        <h3>🚀 After — the supervisor day</h3>
+        <div class="role">Analyst = supervisor · ~30 min / file</div>
+        <div class="step"><span class="t">9:00</span><span class="b">Notification: "3 files processed overnight, ready for review"</span></div>
+        <div class="step"><span class="t">9:05</span><span class="b">Open review queue — flagged-first: 7 of 300 rows need eyes</span></div>
+        <div class="step"><span class="t">9:10</span><span class="b">Each flag shows agent's reasoning + suggested value → confirm/correct (1 click)</span></div>
+        <div class="step"><span class="t">9:25</span><span class="b">Approve the clean batch (agent did the other 293)</span></div>
+        <div class="step"><span class="t">9:30</span><span class="b">Edge case? Escalate to manager. Done.</span></div>
+        <div class="step"><span class="t">rest</span><span class="b">Higher-value work: supplier strategy, customer calls, complex deals</span></div>
+        <div class="foot"><b>~30 min</b> review + judgment — the rest is leverage</div>
+      </div>
+    </div>
+
+    <div class="shift">From <span class="mut">processing 300 lines</span> → <b>reviewing 7</b> &nbsp;·&nbsp; from <span class="mut">operator</span> → <b>pilot</b></div>
+  </div>
+
+  <!-- new daily flow -->
+  <div class="card">
+    <h2>The analyst's new core loop</h2>
+    <div class="flow">
+      <div class="fstage"><div class="n">1 · Inbox</div><h4>Review queue</h4><p>Agent's completed work waits for the gate. Sorted flagged-first — clean items collapse.</p></div>
+      <div class="fstage hot"><div class="n">2 · Triage</div><h4>Handle exceptions</h4><p>Only the ~20% the agent wasn't sure about: inferred UoMs, non-USD, ambiguous lines.</p></div>
+      <div class="fstage"><div class="n">3 · Decide</div><h4>Approve · correct · reject</h4><p>One-click approve clean batches. Inline-correct flags — corrections train the agent.</p></div>
+      <div class="fstage"><div class="n">4 · Escalate</div><h4>Push up</h4><p>Structurally wrong / policy calls → manager. Analyst owns the line, not the liability.</p></div>
+      <div class="fstage"><div class="n">5 · Leverage</div><h4>Higher-value work</h4><p>Freed hours go to judgment work the agent can't do — strategy, relationships, hard cases.</p></div>
+    </div>
+  </div>
+
+  <!-- trust ramp -->
+  <div class="card">
+    <h2>The trust ramp · review shrinks as confidence grows</h2>
+    <div class="lead">Day 1 the analyst reviews everything. As the agent proves accurate <b>in their scope</b>, the gate loosens — auto-approve the clean, surface only exceptions. The analyst sets the dial.</div>
+    <div class="ramp">
+      <div class="rstep"><div class="when">Week 1</div><h4>Review all</h4><p>Analyst checks every row. Builds trust + corrects edge cases. Agent learns the scope.</p><div class="rbar" style="--p:100%"></div></div>
+      <div class="rstep"><div class="when">Month 2</div><h4>Review flagged</h4><p>Clean rows auto-pass; analyst reviews only what the agent flags. ~20% of volume.</p><div class="rbar" style="--p:35%"></div></div>
+      <div class="rstep"><div class="when">Month 4+</div><h4>Exceptions only</h4><p>Agent auto-approves clean + low-risk flags; only true exceptions reach a human.</p><div class="rbar" style="--p:10%"></div></div>
+    </div>
+    <div class="note">⚠ <b>Adoption truth:</b> analysts fear replacement — that fear kills rollouts. Design the journey so the analyst feels <b>empowered, not erased</b>: they move up to supervisor + judgment work, own the quality dial, and their corrections visibly improve the agent. Make them the pilot, never the casualty. The analyst is usually your champion or your blocker — this UX decides which.</div>
+  </div>
+
+  <footer>Burette · product experience &amp; analyst-after-automation journey · working model, open in any browser</footer>
+</div></body></html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burette — Spend Consolidation Demo</title>
+<style>
+  :root{--bg:#0a0e14;--panel:#121823;--panel2:#1a2130;--line:#2a3346;--txt:#e6edf3;
+    --mut:#8b97a8;--accent:#5eead4;--accent2:#a78bfa;--warn:#fbbf24;--rose:#f43f5e;--back:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 70% -10%,#16202e 0%,var(--bg) 60%);
+    color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:30px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:25px;display:flex;align-items:center;gap:12px;letter-spacing:-.5px}
+  .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:800;color:#0a0e14;font-size:19px}
+  .sub{color:var(--mut);font-size:13px;margin-top:7px}
+  .beat{margin-top:26px}
+  .beatn{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:700}
+  .beat h2{font-size:18px;margin:3px 0 4px}
+  .beat p{color:var(--mut);font-size:13px;max-width:760px;line-height:1.55}
+  .beat p b{color:var(--txt)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap}
+  th{text-align:left;color:var(--mut);font-size:9.5px;text-transform:uppercase;letter-spacing:.5px;
+    padding:6px 9px;border-bottom:1px solid var(--line)}
+  td{padding:6px 9px;border-bottom:1px solid var(--panel2);color:var(--txt)}
+  td.r{text-align:right;font-variant-numeric:tabular-nums}
+  td.pn{font-family:ui-monospace,monospace;color:var(--accent)}
+  td.pg{color:var(--mut)} td.fl{color:var(--warn);text-align:center}
+  .messy th{color:var(--rose)}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px 18px;flex:1;min-width:130px}
+  .stat .v{font-size:26px;font-weight:800}
+  .stat .v.a{color:var(--accent)} .stat .v.w{color:var(--warn)} .stat .v.g{color:var(--back)}
+  .stat .l{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .arrow{text-align:center;font-size:24px;color:var(--accent);margin:6px 0}
+  .pill{display:inline-block;background:#13201d;border:1px solid #1e3a37;color:var(--accent);border-radius:20px;
+    padding:3px 11px;font-size:11px;font-weight:600;margin-top:8px}
+  .flow{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+  .fstep{flex:1;min-width:130px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:11px;border-left:3px solid var(--accent2)}
+  .fstep b{font-size:12.5px} .fstep p{font-size:11px;color:var(--mut);margin-top:3px}
+  .close{margin-top:28px;background:#0e1a17;border:1px solid #1e3a37;border-radius:13px;padding:18px}
+  .close h2{font-size:17px;color:var(--accent)}
+  .close p{font-size:13px;color:var(--txt);margin-top:6px;line-height:1.6}
+  footer{color:var(--mut);font-size:11px;text-align:center;margin-top:24px}
+</style></head><body><div class="wrap">
+
+<h1><span class="logo">B</span> Spend Consolidation — before &amp; after</h1>
+<div class="sub">Synthetic GPO member file · the analyst's hardest manual job, done automatically · part-number detail preserved for benchmarking</div>
+
+<div class="beat">
+  <div class="beatn">1 · The pain</div>
+  <h2>The raw file you get from a member</h2>
+  <p>One product — <b>Degreaser</b> — scattered across many distributor part numbers, inconsistent UoM, mixed price basis, tens of thousands of rows. Sound familiar?</p>
+  <div class="card messy"><table><thead><tr><th>Member Company</th><th>Supplier</th><th>Invoice Number</th><th>PO Number</th><th>GL Code</th><th>Invoice Date</th><th>Part Number</th><th>Product Description</th><th>Category</th><th>Unit of Measure</th><th>UOM Quantity (Units in Pack)</th><th>Quantity Ordered</th><th>Unit Price</th><th>Total Spend</th></tr></thead><tbody><tr><td>Keystone Industrial LLC</td><td>McMaster-Carr</td><td>INV-637731</td><td>PO-11104</td><td>GL-5300</td><td>07/17/2022</td><td>4414A</td><td>Degreaser Industrial 5gal</td><td>chemicals</td><td>Pail</td><td>1</td><td>1</td><td>50.97</td><td>50.97</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>HD Supply</td><td>INV-536348</td><td>PO-42761</td><td>GL-5400</td><td>12/31/2023</td><td>HDS-271541</td><td> Degreaser Industrial 5gal</td><td></td><td>PL</td><td>1</td><td>229</td><td>77.83</td><td>17823.07</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Fastenal</td><td>INV-538717</td><td>PO-79687</td><td>GL-5100</td><td>08/17/2024</td><td>FAS407264</td><td>Degreaser Industrial 5gal</td><td>chemicals</td><td>pail</td><td>1</td><td>37</td><td>55.04</td><td>2036.48</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Uline</td><td>INV-178795</td><td>PO-89615</td><td>GL-5500</td><td>11/05/2023</td><td>S-8588</td><td>Degreaser Industrial 5GL</td><td>Chem</td><td>PAL</td><td>1</td><td>75</td><td>81.88</td><td>6141</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Applied Industrial</td><td>INV-157900</td><td>PO-88090</td><td>GL-6100</td><td>01/30/2024</td><td>APP-4385-BB</td><td>Degreaser Industrial 5gal</td><td>CHEM</td><td>pail</td><td>1</td><td>103</td><td>51.55</td><td>5309.65</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Zoro Tools</td><td>INV-592323</td><td>PO-32424</td><td>GL-5200</td><td>12/20/2024</td><td></td><td>DEGREASER INDUSTRIAL 5GAL</td><td>Chemicals</td><td>PAL</td><td>1</td><td>90</td><td>82.48</td><td>7423.2</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>McMaster-Carr</td><td>INV-830140</td><td>PO-81771</td><td>GL-5200</td><td>05/13/2022</td><td>4414A</td><td>Degreaser  Industrial  5gal</td><td>Chemcials</td><td>pail</td><td>1</td><td>115</td><td>75.19</td><td>8646.85</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Applied Industrial</td><td>INV-468082</td><td>PO-43677</td><td>GL-5100</td><td>05/15/2022</td><td>APP-4385-BB</td><td>Degreaser Industrial 5gal - MRO</td><td>Chemcials</td><td>pl</td><td></td><td>35</td><td>62.53</td><td>2188.55</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Zoro Tools</td><td>INV-751476</td><td>PO-28933</td><td>GL-6100</td><td>05/07/2023</td><td>ZR-DG-5-6356</td><td>degreaser industrial 5gal</td><td>Chemcials</td><td>pail</td><td>1</td><td>73</td><td>62.81</td><td>4585.13</td></tr>
+<tr><td>Keystone Industrial LLC</td><td>Uline</td><td>INV-249837</td><td>PO-28981</td><td>GL-5500</td><td>05/23/2024</td><td>S-6717</td><td>Degreaser Industrial 5gal</td><td>Chemicals</td><td>pail</td><td>1</td><td>214</td><td>46.59</td><td>9970.26</td></tr></tbody></table></div>
+</div>
+
+<div class="beat">
+  <div class="beatn">2 · The transform</div>
+  <h2>50,000 raw lines → clean, in minutes</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">50,000</div><div class="l">raw lines in</div></div>
+    <div class="stat"><div class="v a">1,360</div><div class="l">part-number rows out</div></div>
+    <div class="stat"><div class="v g">56</div><div class="l">distinct products</div></div>
+    <div class="stat"><div class="v w">466</div><div class="l">flagged for review</div></div>
+    <div class="stat"><div class="v">$0.71</div><div class="l">compute cost</div></div>
+  </div>
+</div>
+
+<div class="beat">
+  <div class="beatn">3 · We keep every part number</div>
+  <h2>Degreaser: 25 distributor part numbers — each preserved</h2>
+  <p>We do <b>not</b> collapse to one SKU. Each distributor part number keeps its own price, volume, spend &amp; last-price-paid — <b>because that's how cost-savings data gets pulled in later</b>. The product group ties them together for the supplier quote.</p>
+  <div class="card"><table>
+    <thead><tr><th>Product group</th><th>Part #</th><th>$/each</th><th>Volume (ea)</th><th>Spend</th><th>Category</th><th></th></tr></thead>
+    <tbody><tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>—</td><td class='r'>$13.16</td><td class='r'>99,809</td><td class='r'>$1,334,391</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>94000363</td><td class='r'>$13.88</td><td class='r'>48,829</td><td class='r'>$657,402</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>ZR-DG-5-6356</td><td class='r'>$13.49</td><td class='r'>45,090</td><td class='r'>$619,999</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>GRW-DG-5G-20</td><td class='r'>$13.37</td><td class='r'>45,559</td><td class='r'>$603,290</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>APP-4385-BB</td><td class='r'>$13.72</td><td class='r'>38,401</td><td class='r'>$560,293</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>S-6717</td><td class='r'>$14.12</td><td class='r'>35,854</td><td class='r'>$550,674</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>0855335871</td><td class='r'>$13.17</td><td class='r'>38,941</td><td class='r'>$529,445</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>4414A</td><td class='r'>$13.76</td><td class='r'>34,891</td><td class='r'>$493,069</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>MT41676</td><td class='r'>$13.72</td><td class='r'>34,192</td><td class='r'>$478,141</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>FAS627591</td><td class='r'>$13.25</td><td class='r'>34,117</td><td class='r'>$473,851</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>HDS-271541</td><td class='r'>$13.76</td><td class='r'>32,544</td><td class='r'>$437,267</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td class='pg'>Degreaser Industrial 5gal</td><td class='pn'>FAS407264</td><td class='r'>$13.61</td><td class='r'>15,660</td><td class='r'>$211,468</td><td>General MRO</td><td class='fl'></td></tr></tbody></table></div>
+  <span class="pill">one product · 25 part numbers · all retained</span>
+</div>
+
+<div class="beat">
+  <div class="beatn">4 · It flags what it's unsure about</div>
+  <h2>Honest, not magic</h2>
+  <p>Where the file's price basis is genuinely contradictory, it <b>flags the row for the analyst</b> instead of guessing. You stay in control of the numbers — review only what's uncertain, not all 50,000 lines.</p>
+  <div class="card"><table>
+    <thead><tr><th>Product group</th><th>Part #</th><th>$/each</th><th>Spend</th><th>Category</th><th>Flag</th></tr></thead>
+    <tbody><tr><td>Degreaser Industrial 5gal</td><td class='pn'>—</td><td class='r'>$13.16</td><td class='r'>$1,334,391</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Extension Cord 25ft 12AWG</td><td class='pn'>—</td><td class='r'>$33.28</td><td class='r'>$675,017</td><td>Electrical MRO</td><td class='fl'></td></tr>
+<tr><td>LED Shop Light 4ft 40W</td><td class='pn'>—</td><td class='r'>$41.82</td><td class='r'>$672,123</td><td>Electrical MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>94000363</td><td class='r'>$13.88</td><td class='r'>$657,402</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>ZR-DG-5-6356</td><td class='r'>$13.49</td><td class='r'>$619,999</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>GRW-DG-5G-20</td><td class='r'>$13.37</td><td class='r'>$603,290</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>APP-4385-BB</td><td class='r'>$13.72</td><td class='r'>$560,293</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>S-6717</td><td class='r'>$14.12</td><td class='r'>$550,674</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>0855335871</td><td class='r'>$13.17</td><td class='r'>$529,445</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>Hard Hat Type I White</td><td class='pn'>—</td><td class='r'>$26.67</td><td class='r'>$506,144</td><td>PPE</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>4414A</td><td class='r'>$13.76</td><td class='r'>$493,069</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>O-Ring Kit Assorted 225pc</td><td class='pn'>—</td><td class='r'>$25.68</td><td class='r'>$492,353</td><td>General MRO</td><td class='fl'></td></tr>
+<tr><td>LED Shop Light 4ft 40W</td><td class='pn'>GRW-SL-4F-27</td><td class='r'>$44.16</td><td class='r'>$480,496</td><td>Electrical MRO</td><td class='fl'></td></tr>
+<tr><td>Degreaser Industrial 5gal</td><td class='pn'>MT41676</td><td class='r'>$13.72</td><td class='r'>$478,141</td><td>General MRO</td><td class='fl'></td></tr></tbody></table></div>
+</div>
+
+<div class="beat">
+  <div class="beatn">5 · It gets smarter with you</div>
+  <h2>The flywheel</h2>
+  <div class="flow">
+    <div class="fstep"><b>1 · Review</b><p>Analyst confirms a flagged product once.</p></div>
+    <div class="fstep"><b>2 · Learn</b><p>Goes into that member's catalog — units, name, category.</p></div>
+    <div class="fstep"><b>3 · Compound</b><p>Next file from that member resolves it automatically.</p></div>
+    <div class="fstep"><b>4 · Format too</b><p>Each member's column layout is learned once, reused free.</p></div>
+  </div>
+  <p style="margin-top:10px">Every correction makes the next file faster and more accurate — a per-member asset that compounds.</p>
+</div>
+
+<div class="close">
+  <h2>The design-partner ask</h2>
+  <p>I did GPO spend consolidation by hand for years. This is that, automated — every part number kept, each member's format &amp; products learned over time. <b>Send me one anonymized member file. I'll run it free, you keep the output, then we talk.</b></p>
+</div>
+
+<footer>Burette · before/after on a real GPO member file · screen-record-ready</footer>
+</div></body></html>

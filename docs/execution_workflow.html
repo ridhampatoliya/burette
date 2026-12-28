@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burette — Execution Workflow</title>
+<style>
+  :root{--bg:#0a0e14;--panel:#121823;--panel2:#1a2130;--line:#2a3346;--txt:#e6edf3;
+    --mut:#8b97a8;--accent:#5eead4;--accent2:#a78bfa;--warn:#fbbf24;--rose:#f43f5e;--back:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 70% -10%,#16202e 0%,var(--bg) 60%);
+    color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:28px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:24px;display:flex;align-items:center;gap:12px;letter-spacing:-.5px}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:800;color:#0a0e14;font-size:18px}
+  .sub{color:var(--mut);font-size:13px;margin-top:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--mut);margin-bottom:14px;font-weight:600}
+  /* workflow */
+  .flow{display:flex;gap:10px;flex-wrap:wrap}
+  .stage{flex:1;min-width:150px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;
+    padding:13px;border-top:3px solid var(--accent2);position:relative}
+  .stage .n{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+  .stage h3{font-size:13px;margin:4px 0 5px}
+  .stage p{font-size:11.5px;color:var(--mut);line-height:1.45}
+  .stage.gate{border-top-color:var(--warn)} .stage.done{border-top-color:var(--back)}
+  .stage .chk{position:absolute;top:11px;right:12px;font-size:13px}
+  /* stats */
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:4px}
+  .stat .v{font-size:22px;font-weight:700}
+  .stat .l{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+  .stat .v.flag{color:var(--warn)} .stat .v.ok{color:var(--back)}
+  /* downloads */
+  .dl{display:flex;gap:9px;flex-wrap:wrap}
+  .dl button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;
+    padding:9px 13px;font-size:12.5px;cursor:pointer;font-weight:600;display:flex;align-items:center;gap:7px}
+  .dl button:hover{border-color:var(--accent);background:#202a3a}
+  .dl .ico{color:var(--accent)}
+  .dl .raw .ico{color:var(--mut)}
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:4px}
+  .tbl th{text-align:left;color:var(--mut);font-size:10px;text-transform:uppercase;letter-spacing:.5px;
+    padding:7px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+  .tbl td{padding:7px 8px;border-bottom:1px solid var(--panel2);vertical-align:top}
+  .tbl td.c{text-align:center} .tbl td.r{text-align:right;font-variant-numeric:tabular-nums}
+  .tbl td.mut{color:var(--mut)} .tbl tr.flagged{background:#1e160a}
+  .tbl td.flag{color:var(--warn);font-size:11px}
+  .src{font-size:10px;padding:1px 6px;border-radius:5px;border:1px solid var(--line)}
+  .src.provided{color:var(--back);border-color:#13351f}
+  .src.from_description{color:var(--accent);border-color:#1e3a37}
+  .src.inferred{color:var(--warn);border-color:#3a2e10}
+  .pill{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 9px;border-radius:20px}
+  .pill.approved{background:#13351f;color:var(--back)}
+  .summary{font-size:12.5px;color:var(--mut);line-height:1.6;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;margin-top:6px}
+  .tblscroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  footer{color:var(--mut);font-size:11.5px;text-align:center;margin-top:22px}
+</style></head>
+<body><div class="wrap">
+  <h1><span class="logo">B</span> Execution Workflow</h1>
+  <div class="sub">Procurement file cleaning + UoM normalization · Veridian Sourcing (synthetic) · this is the agent <b>doing the work</b>, not suggesting it</div>
+
+  <div class="card"><h2>Workflow</h2>
+    <div class="flow">
+      <div class="stage"><div class="n">1 · Input</div><h3>Messy file received</h3>
+        <p>15 raw procurement lines — UoMs missing/buried, mixed price formats, part numbers.</p></div>
+      <div class="stage"><div class="n">2 · Execute</div><h3>Agent normalizes</h3>
+        <p>Parses UoMs, cleans prices, computes spend, categorizes — the analyst's manual work.</p></div>
+      <div class="stage gate"><div class="n">3 · Guardrail</div><h3>Flags for review</h3>
+        <p>7 rows flagged (inferred UoMs, non-USD, ambiguous) — conservative, never silent.</p></div>
+      <div class="stage gate"><div class="n">4 · Human gate</div><h3>Analyst approves</h3>
+        <p>Nothing delivered until a human signs off. Approved by maya@veridian.io.</p></div>
+      <div class="stage done"><div class="n">5 · Delivered</div><h3>Clean file out <span class="chk">✅</span></h3>
+        <p>Status <span class="pill approved">approved</span> — hours of work in one pass.</p></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Result</h2>
+    <div class="stats">
+      <div class="stat"><div class="v">15</div><div class="l">rows in</div></div>
+      <div class="stat"><div class="v ok">8</div><div class="l">clean</div></div>
+      <div class="stat"><div class="v flag">7</div><div class="l">flagged</div></div>
+      <div class="stat"><div class="v">$0.0927</div><div class="l">cost</div></div>
+    </div>
+    <div class="summary">Normalized all 15 lines: cleaned product names, parsed UoMs from descriptions where present (BX, CS, RL, PK, DZ, GAL), used provided UoMs, and inferred EA for items lacking one. Prices/volumes converted to numbers and annual spend computed. 7 rows flagged: 5 for inferred UoMs needing verification, the cutting fluid for a per-pail vs per-gallon price basis question, and the pallet jack for a non-USD (₹) price that requires currency conversion.</div>
+  </div>
+
+  <div class="card"><h2>Download the actual files (synthetic validation data)</h2>
+    <div class="dl">
+      <button class="raw" onclick="dl('raw','csv')"><span class="ico">⬇</span> Raw input · CSV</button>
+      <button class="raw" onclick="dl('raw','json')"><span class="ico">⬇</span> Raw input · JSON</button>
+      <button onclick="dl('cleaned','csv')"><span class="ico">⬇</span> Cleaned output · CSV</button>
+      <button onclick="dl('cleaned','json')"><span class="ico">⬇</span> Cleaned output · JSON</button>
+      <button onclick="dlFlagged()"><span class="ico">⬇</span> Flagged-only · CSV</button>
+    </div>
+  </div>
+
+  <div class="card"><h2>Before → After (15 lines · flagged rows highlighted)</h2>
+    <div class="tblscroll"><table class="tbl">
+      <thead><tr><th>Raw description (input)</th><th>Product (cleaned)</th><th>UoM</th><th>UoM source</th>
+        <th>Unit $</th><th>Annual spend</th><th>Category</th><th>Flag</th></tr></thead>
+      <tbody><tr class="">
+          <td class="mut">Nitrile Gloves Large 100/BX</td>
+          <td><b>Nitrile Gloves, Large</b></td>
+          <td class="c">BX</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">12.50</td>
+          <td class="r">3,000</td>
+          <td>General MRO</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="">
+          <td class="mut">Safety Glasses Clear Anti-Fog</td>
+          <td><b>Safety Glasses, Clear Anti-Fog</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src provided">provided</span></td>
+          <td class="r">3.20</td>
+          <td class="r">1,536</td>
+          <td>General MRO</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">Grainger 1ABC2 Hex Bolt 1/2in</td>
+          <td><b>Hex Bolt 1/2in</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src inferred">inferred</span></td>
+          <td class="r">0.45</td>
+          <td class="r">2,250</td>
+          <td>General MRO</td>
+          <td class="flag">UoM inferred — verify (could be sold by box/100)</td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">Cutting Fluid 5 Gallon Pail</td>
+          <td><b>Cutting Fluid</b></td>
+          <td class="c">GAL</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">89.00</td>
+          <td class="r">5,340</td>
+          <td>General MRO</td>
+          <td class="flag">Price likely per 5-gal pail, not per gallon — verify UoM/price basis</td>
+        </tr>
+<tr class="">
+          <td class="mut">Copy Paper 8.5x11 10-ream case</td>
+          <td><b>Copy Paper 8.5x11</b></td>
+          <td class="c">CS</td>
+          <td class="c"><span class="src provided">provided</span></td>
+          <td class="r">42.00</td>
+          <td class="r">5,040</td>
+          <td>Office Supplies</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">LED Tube T8 4ft 32W</td>
+          <td><b>LED Tube T8 4ft 32W</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src inferred">inferred</span></td>
+          <td class="r">6.75</td>
+          <td class="r">5,400</td>
+          <td>Electrical MRO</td>
+          <td class="flag">UoM inferred — verify (often sold by case)</td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">Circuit Breaker 20A 1-Pole</td>
+          <td><b>Circuit Breaker 20A 1-Pole</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src inferred">inferred</span></td>
+          <td class="r">8.90</td>
+          <td class="r">1,335</td>
+          <td>Electrical MRO</td>
+          <td class="flag">UoM inferred — verify</td>
+        </tr>
+<tr class="">
+          <td class="mut">Stretch Wrap 18in x 1500ft roll</td>
+          <td><b>Stretch Wrap 18in x 1500ft</b></td>
+          <td class="c">RL</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">22.40</td>
+          <td class="r">6,720</td>
+          <td>Packaging</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="">
+          <td class="mut">Pipette Tips 1000uL rack of 96</td>
+          <td><b>Pipette Tips 1000uL</b></td>
+          <td class="c">PK</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">31.00</td>
+          <td class="r">1,395</td>
+          <td>Lab Supplies</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">Pallet Jack 5500lb</td>
+          <td><b>Pallet Jack 5500lb</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src inferred">inferred</span></td>
+          <td class="r">21000.00</td>
+          <td class="r">168,000</td>
+          <td>Material Handling</td>
+          <td class="flag">Non-USD currency (₹) — convert and verify; UoM inferred</td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">Corrugated Box 12x12x12 32ECT</td>
+          <td><b>Corrugated Box 12x12x12 32ECT</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src inferred">inferred</span></td>
+          <td class="r">0.88</td>
+          <td class="r">10,560</td>
+          <td>Packaging</td>
+          <td class="flag">UoM inferred — verify (often sold by bundle/case)</td>
+        </tr>
+<tr class="">
+          <td class="mut">Disposable Lab Coats XL case/25</td>
+          <td><b>Disposable Lab Coats, XL</b></td>
+          <td class="c">CS</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">55.00</td>
+          <td class="r">4,400</td>
+          <td>Lab Supplies</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="">
+          <td class="mut">Wire Connector Assorted 500pk</td>
+          <td><b>Wire Connector, Assorted</b></td>
+          <td class="c">PK</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">14.20</td>
+          <td class="r">2,840</td>
+          <td>Electrical MRO</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="">
+          <td class="mut">Ballpoint Pens Black dozen</td>
+          <td><b>Ballpoint Pens, Black</b></td>
+          <td class="c">DZ</td>
+          <td class="c"><span class="src from_description">from description</span></td>
+          <td class="r">2.10</td>
+          <td class="r">1,260</td>
+          <td>Office Supplies</td>
+          <td class="flag"></td>
+        </tr>
+<tr class="flagged">
+          <td class="mut">Forklift Propane Tank 33lb</td>
+          <td><b>Forklift Propane Tank 33lb</b></td>
+          <td class="c">EA</td>
+          <td class="c"><span class="src inferred">inferred</span></td>
+          <td class="r">78.00</td>
+          <td class="r">3,120</td>
+          <td>Material Handling</td>
+          <td class="flag">UoM inferred — verify</td>
+        </tr></tbody>
+    </table></div>
+  </div>
+
+  <footer>Burette execution proof · data embedded below · open in any browser</footer>
+</div>
+<script>
+const DATA = {"raw": [{"qty": "240", "unit_price": "12.50", "description": "Nitrile Gloves Large 100/BX"}, {"qty": 480, "uom": "EA", "unit_price": "$3.20", "description": "Safety Glasses Clear Anti-Fog"}, {"qty": "5000", "unit_price": 0.45, "description": "Grainger 1ABC2 Hex Bolt 1/2in"}, {"qty": "60", "unit_price": "89", "description": "Cutting Fluid 5 Gallon Pail"}, {"qty": 120, "uom": "CS", "unit_price": "42.00", "description": "Copy Paper 8.5x11 10-ream case"}, {"qty": "800", "unit_price": "6.75", "description": "LED Tube T8 4ft 32W"}, {"qty": "150", "unit_price": "8.90", "description": "Circuit Breaker 20A 1-Pole"}, {"qty": "300", "unit_price": "22.40", "description": "Stretch Wrap 18in x 1500ft roll"}, {"qty": "45", "unit_price": "31.00", "description": "Pipette Tips 1000uL rack of 96"}, {"qty": "8", "unit_price": "₹ 21,000", "description": "Pallet Jack 5500lb"}, {"qty": "12000", "unit_price": "0.88", "description": "Corrugated Box 12x12x12 32ECT"}, {"qty": "80", "unit_price": "55", "description": "Disposable Lab Coats XL case/25"}, {"qty": "200", "unit_price": "14.20", "description": "Wire Connector Assorted 500pk"}, {"qty": "600", "unit_price": "2.10", "description": "Ballpoint Pens Black dozen"}, {"qty": "40", "unit_price": "78.00", "description": "Forklift Propane Tank 33lb"}], "cleaned": [{"uom": "BX", "flag": null, "volume": 240.0, "category": "General MRO", "unit_price": 12.5, "uom_source": "from_description", "annual_spend": 3000.0, "product_name": "Nitrile Gloves, Large", "raw_description": "Nitrile Gloves Large 100/BX"}, {"uom": "EA", "flag": null, "volume": 480.0, "category": "General MRO", "unit_price": 3.2, "uom_source": "provided", "annual_spend": 1536.0, "product_name": "Safety Glasses, Clear Anti-Fog", "raw_description": "Safety Glasses Clear Anti-Fog"}, {"uom": "EA", "flag": "UoM inferred — verify (could be sold by box/100)", "volume": 5000.0, "category": "General MRO", "unit_price": 0.45, "uom_source": "inferred", "annual_spend": 2250.0, "product_name": "Hex Bolt 1/2in", "raw_description": "Grainger 1ABC2 Hex Bolt 1/2in"}, {"uom": "GAL", "flag": "Price likely per 5-gal pail, not per gallon — verify UoM/price basis", "volume": 60.0, "category": "General MRO", "unit_price": 89.0, "uom_source": "from_description", "annual_spend": 5340.0, "product_name": "Cutting Fluid", "raw_description": "Cutting Fluid 5 Gallon Pail"}, {"uom": "CS", "flag": null, "volume": 120.0, "category": "Office Supplies", "unit_price": 42.0, "uom_source": "provided", "annual_spend": 5040.0, "product_name": "Copy Paper 8.5x11", "raw_description": "Copy Paper 8.5x11 10-ream case"}, {"uom": "EA", "flag": "UoM inferred — verify (often sold by case)", "volume": 800.0, "category": "Electrical MRO", "unit_price": 6.75, "uom_source": "inferred", "annual_spend": 5400.0, "product_name": "LED Tube T8 4ft 32W", "raw_description": "LED Tube T8 4ft 32W"}, {"uom": "EA", "flag": "UoM inferred — verify", "volume": 150.0, "category": "Electrical MRO", "unit_price": 8.9, "uom_source": "inferred", "annual_spend": 1335.0, "product_name": "Circuit Breaker 20A 1-Pole", "raw_description": "Circuit Breaker 20A 1-Pole"}, {"uom": "RL", "flag": null, "volume": 300.0, "category": "Packaging", "unit_price": 22.4, "uom_source": "from_description", "annual_spend": 6720.0, "product_name": "Stretch Wrap 18in x 1500ft", "raw_description": "Stretch Wrap 18in x 1500ft roll"}, {"uom": "PK", "flag": null, "volume": 45.0, "category": "Lab Supplies", "unit_price": 31.0, "uom_source": "from_description", "annual_spend": 1395.0, "product_name": "Pipette Tips 1000uL", "raw_description": "Pipette Tips 1000uL rack of 96"}, {"uom": "EA", "flag": "Non-USD currency (₹) — convert and verify; UoM inferred", "volume": 8.0, "category": "Material Handling", "unit_price": 21000.0, "uom_source": "inferred", "annual_spend": 168000.0, "product_name": "Pallet Jack 5500lb", "raw_description": "Pallet Jack 5500lb"}, {"uom": "EA", "flag": "UoM inferred — verify (often sold by bundle/case)", "volume": 12000.0, "category": "Packaging", "unit_price": 0.88, "uom_source": "inferred", "annual_spend": 10560.0, "product_name": "Corrugated Box 12x12x12 32ECT", "raw_description": "Corrugated Box 12x12x12 32ECT"}, {"uom": "CS", "flag": null, "volume": 80.0, "category": "Lab Supplies", "unit_price": 55.0, "uom_source": "from_description", "annual_spend": 4400.0, "product_name": "Disposable Lab Coats, XL", "raw_description": "Disposable Lab Coats XL case/25"}, {"uom": "PK", "flag": null, "volume": 200.0, "category": "Electrical MRO", "unit_price": 14.2, "uom_source": "from_description", "annual_spend": 2840.0, "product_name": "Wire Connector, Assorted", "raw_description": "Wire Connector Assorted 500pk"}, {"uom": "DZ", "flag": null, "volume": 600.0, "category": "Office Supplies", "unit_price": 2.1, "uom_source": "from_description", "annual_spend": 1260.0, "product_name": "Ballpoint Pens, Black", "raw_description": "Ballpoint Pens Black dozen"}, {"uom": "EA", "flag": "UoM inferred — verify", "volume": 40.0, "category": "Material Handling", "unit_price": 78.0, "uom_source": "inferred", "annual_spend": 3120.0, "product_name": "Forklift Propane Tank 33lb", "raw_description": "Forklift Propane Tank 33lb"}]};
+function toCSV(arr){
+  if(!arr.length) return '';
+  const keys=[...new Set(arr.flatMap(o=>Object.keys(o)))];
+  const esc=v=>{v=(v==null?'':String(v)); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  return keys.join(',')+'\n'+arr.map(o=>keys.map(k=>esc(o[k])).join(',')).join('\n');
+}
+function save(name, text, type){
+  const b=new Blob([text],{type}); const u=URL.createObjectURL(b);
+  const a=document.createElement('a'); a.href=u; a.download=name; a.click(); URL.revokeObjectURL(u);
+}
+function dl(which, fmt){
+  const arr=DATA[which]; const base=which==='raw'?'raw_procurement_input':'cleaned_output';
+  if(fmt==='json') save(base+'.json', JSON.stringify(arr,null,2), 'application/json');
+  else save(base+'.csv', toCSV(arr), 'text/csv');
+}
+function dlFlagged(){
+  const f=DATA.cleaned.filter(r=>r.flag); save('flagged_for_review.csv', toCSV(f), 'text/csv');
+}
+</script>
+</body></html>

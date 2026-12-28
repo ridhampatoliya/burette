@@ -1,0 +1,30 @@
+# Local infra for Burette backend. Postgres + Redis.
+# Start:  docker compose up -d
+# Stop:   docker compose down        (add -v to wipe data)
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: burette-postgres
+    environment:
+      POSTGRES_USER: burette
+      POSTGRES_PASSWORD: burette
+      POSTGRES_DB: burette
+    ports:
+      - "5432:5432"
+    volumes:
+      - burette_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U burette"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: burette-redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  burette_pg:
